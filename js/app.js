@@ -749,6 +749,7 @@
     { label: 'Case Study: Dolphin Energy DMS', hint: 'Open Case Study', run: () => { renderCaseStudy('dolphin'); openModal(csModal); } },
     { label: 'Case Study: Almarai Quality & Event Suite', hint: 'Open Case Study', run: () => { renderCaseStudy('almarai'); openModal(csModal); } },
     { label: 'Case Study: NoviCore Platform Redesign', hint: 'Open Case Study', run: () => { renderCaseStudy('novicore'); openModal(csModal); } },
+    { label: 'Download CV / Resume (PDF)', hint: 'PDF ↓', run: () => triggerCvDownload() },
     { label: 'Toggle Light / Dark Theme', hint: 'Appearance', run: () => toggleTheme() },
     { label: 'Copy Email (erylclifford@gmail.com)', hint: 'Clipboard', run: () => copyEmail() },
     { label: 'Jump to Interactive Design Token Lab', hint: '#systems', run: () => document.getElementById('systems')?.scrollIntoView({ behavior: 'smooth' }) },
@@ -847,7 +848,23 @@
     });
   });
 
-  /* ─── 13. Copy Buttons & Contact Form (/send Backend Integration) ─────── */
+  /* ─── 13. Copy Buttons, CV Download & Contact Form ────────────────────── */
+  function triggerCvDownload() {
+    const link = document.createElement('a');
+    link.href = 'assets/eryl-clifford-cv.pdf';
+    link.download = 'Eryl-Clifford-UI-UX-Designer-CV.pdf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    showToast('📄 Downloading Eryl Clifford CV (PDF)…');
+  }
+
+  document.querySelectorAll('[data-cv-download]').forEach((el) => {
+    el.addEventListener('click', () => {
+      showToast('📄 Downloading Eryl Clifford CV (PDF)…');
+    });
+  });
+
   document.getElementById('heroCopyEmail')?.addEventListener('click', copyEmail);
   document.getElementById('contactCopyEmail')?.addEventListener('click', copyEmail);
 
