@@ -877,7 +877,11 @@
               <button type="button" class="topic-pill" data-topic="Hello — Let's Connect!">Just Saying Hi</button>
             </div>
 
-            <form id="contactForm" novalidate>
+            <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+              <input type="hidden" name="form-name" value="contact" />
+              <p hidden aria-hidden="true">
+                <label>Don't fill this out if you're human: <input name="bot-field" id="botField" tabindex="-1" autocomplete="off" /></label>
+              </p>
               <div class="form-grid-row">
                 <div class="field-group">
                   <label for="name">Your Name</label>

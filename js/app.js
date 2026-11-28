@@ -893,12 +893,31 @@
     status.style.display = 'none';
 
     try {
-      const res = await fetch('/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
+      const isLocal =
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
+
+      let res;
+      if (isLocal) {
+        res = await fetch('/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } else {
+        const botField = document.getElementById('botField')?.value || '';
+        const formBody = new URLSearchParams({
+          'form-name': 'contact',
+          'bot-field': botField,
+          ...payload
+        }).toString();
+
+        res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formBody
+        });
+      }
 
       if (res.ok) {
         status.className = 'form-status success';
@@ -907,7 +926,12 @@
         if (charCounter) charCounter.textContent = '0 / 5000';
         document.querySelectorAll('.topic-pill').forEach((p) => p.classList.remove('active'));
       } else {
-        throw new Error(data.error || 'Something went wrong.');
+        let errMsg = 'Something went wrong.';
+        if (isLocal) {
+          const data = await res.json().catch(() => ({}));
+          if (data.error) errMsg = data.error;
+        }
+        throw new Error(errMsg);
       }
     } catch (err) {
       status.className = 'form-status error';
