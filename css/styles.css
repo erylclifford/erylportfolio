@@ -41,10 +41,10 @@
   --danger: #dc2626;
   --danger-soft: rgba(220, 38, 38, 0.12);
 
-  /* Typography Families */
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typography Families (Google Sans Flex + Google Sans Code) */
+  --font-sans: 'Google Sans Flex', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Google Sans Flex', 'Google Sans', sans-serif;
+  --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Shape / Radius Tokens (Balanced Default) */
   --radius-xs: 6px;
@@ -171,16 +171,18 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   scroll-padding-top: 96px;
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
   background-color: var(--bg);
   color: var(--text-body);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -251,10 +253,11 @@ h1, h2, h3, h4 {
 }
 
 .serif-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-style: oblique 10deg;
+  font-variation-settings: 'slnt' -10;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 .mono {
@@ -2367,6 +2370,16 @@ h1, h2, h3, h4 {
   opacity: 1;
 }
 
+/* Prevent grid/flex children from overflowing narrow screens */
+.hero-grid > *,
+.systems-layout > *,
+.process-detail > *,
+.about-bento > *,
+.exp-grid > *,
+.contact-grid > * {
+  min-width: 0;
+}
+
 /* ─── 13. Responsive Breakpoints ────────────────────────────────────────── */
 @media (max-width: 980px) {
   .nav-links, .cmd-btn span.cmd-label {
@@ -2387,6 +2400,9 @@ h1, h2, h3, h4 {
   .case-card {
     grid-column: span 12;
   }
+  .case-card.featured-wide .case-stage {
+    min-height: 280px;
+  }
   .metrics-strip,
   .lang-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2400,36 +2416,453 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 640px) {
-  .section {
-    padding: 72px 0;
+  html {
+    scroll-padding-top: 76px;
   }
-  .hero {
-    padding: 124px 0 64px;
+
+  /* Header & Mobile Drawer */
+  .site-header {
+    top: 10px;
   }
-  .container {
-    padding: 0 18px;
+  .nav-shell {
+    padding: 0 12px;
   }
-  .metrics-strip,
-  .capabilities-grid,
-  .swatch-row,
-  .lang-grid,
-  .form-grid-row,
-  .cs-kpi-grid,
-  .cs-section-grid,
-  .process-tabs {
-    grid-template-columns: 1fr;
-  }
-  .article-row {
-    grid-template-columns: 1fr auto;
+  .nav-bar {
+    height: 52px;
+    padding: 0 8px 0 12px;
     gap: 8px;
   }
-  .article-meta, .article-topic {
+  .nav-brand {
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+  .nav-brand-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 0.72rem;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .cmd-btn,
+  .nav-cta-btn,
+  .footer-cmd-btn {
     display: none;
   }
-  .modal-body {
+  .mobile-drawer {
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    padding: 10px;
+  }
+  .mobile-drawer a {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+
+  /* Sections & Container */
+  .section {
+    padding: 64px 0;
+  }
+  .container {
+    padding: 0 16px;
+  }
+  .section-header {
+    margin-bottom: 28px;
+    gap: 16px;
+  }
+  .section-title {
+    font-size: 1.65rem;
+  }
+  .section-subtitle {
+    font-size: 0.925rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 96px 0 56px;
+  }
+  .hero-glow {
+    width: 260px;
+    height: 260px;
+    right: -40px;
+    top: 20px;
+  }
+  .hero-grid {
+    gap: 28px;
+  }
+  .status-pill {
+    font-size: 0.72rem;
+    padding: 6px 12px;
+    margin-bottom: 18px;
+    line-height: 1.35;
+    max-width: 100%;
+  }
+  .status-dot {
+    flex-shrink: 0;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 8.2vw, 2.5rem);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero-lead {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .hero-cta-row > :first-child {
+    grid-column: 1 / -1;
+  }
+  .hero-cta-row .btn {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+  .hero-clients {
+    padding-top: 20px;
+  }
+  .client-pill {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+  }
+
+  /* Profile Bento */
+  .profile-bento {
+    padding: 16px;
+  }
+  .profile-photo-wrap {
+    aspect-ratio: 4 / 3.2;
+    margin-bottom: 14px;
+  }
+  .profile-floating-award {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 7px 10px;
+    font-size: 0.71rem;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .profile-meta-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .profile-name {
+    font-size: 1.05rem;
+  }
+  .meta-tile {
+    padding: 9px 10px;
+  }
+  .meta-tile-val {
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* Impact Metrics — clean 2x2 grid */
+  .metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .metric-card {
+    padding: 16px;
+  }
+  .metric-value {
+    font-size: 1.65rem;
+  }
+  .metric-label {
+    font-size: 0.8rem;
+  }
+  .metric-sub {
+    font-size: 0.68rem;
+  }
+
+  /* Selected Work */
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-chip {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+  .work-grid {
+    gap: 18px;
+  }
+  .case-stage,
+  .case-card.featured-wide .case-stage {
+    min-height: auto;
+    padding: 16px;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .stage-top-badges {
+    position: static;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .impact-badge {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+  .case-stage-img {
+    max-height: 220px;
+  }
+  .case-content {
     padding: 20px;
   }
-  .cmd-btn {
+  .case-meta {
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.7rem;
+  }
+  .case-title,
+  .case-card.featured-wide .case-title {
+    font-size: 1.22rem;
+  }
+  .case-summary {
+    font-size: 0.89rem;
+    margin-bottom: 16px;
+  }
+  .tag-row {
+    margin-bottom: 18px;
+  }
+  .case-footer {
+    flex-wrap: wrap;
+    padding-top: 14px;
+  }
+
+  /* Design System Lab */
+  .systems-layout {
+    gap: 20px;
+  }
+  .token-controls-panel,
+  .component-sandbox {
+    padding: 18px;
+    gap: 18px;
+  }
+  .control-label {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .swatch-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .seg-btn {
+    font-size: 0.74rem;
+    padding: 8px 4px;
+  }
+  .sandbox-widget {
+    padding: 16px;
+  }
+  .sandbox-task {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+  }
+  .sandbox-task-left {
+    font-size: 0.8rem;
+  }
+
+  /* Process & Capabilities */
+  .process-shell {
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .process-tabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .process-tab {
+    padding: 11px 12px;
+  }
+  .process-tab:last-child {
+    grid-column: span 2;
+  }
+  .process-step-num {
+    font-size: 0.66rem;
+  }
+  .process-step-name {
+    font-size: 0.82rem;
+  }
+  .process-detail {
+    padding: 18px;
+    gap: 16px;
+  }
+  .process-detail h3 {
+    font-size: 1.15rem;
+  }
+  .process-detail p {
+    font-size: 0.89rem;
+  }
+  .capabilities-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .cap-card {
+    padding: 20px;
+  }
+
+  /* About, Services, Languages, Experience & Contact Cards */
+  .about-bento,
+  .exp-grid,
+  .contact-grid {
+    gap: 18px;
+  }
+  .story-card,
+  .services-card,
+  .exp-card,
+  .edu-panel,
+  .contact-info-card,
+  .contact-form-card {
+    padding: 20px;
+  }
+  .story-card p {
+    font-size: 0.93rem;
+  }
+  .lang-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .lang-card {
+    padding: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .exp-role {
+    font-size: 1.2rem;
+  }
+  .exp-highlights li {
+    font-size: 0.88rem;
+  }
+
+  /* Writing / Field Notes */
+  .article-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "topic arrow"
+      "title arrow";
+    gap: 6px 12px;
+    padding: 18px;
+  }
+  .article-meta {
     display: none;
+  }
+  .article-topic {
+    grid-area: topic;
+    justify-self: start;
+    display: inline-block;
+  }
+  .article-title {
+    grid-area: title;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .article-arrow {
+    grid-area: arrow;
+  }
+
+  /* Contact */
+  .copy-email-box {
+    padding: 12px;
+    gap: 8px;
+    margin: 18px 0;
+  }
+  .copy-email-addr {
+    font-size: 0.8rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .social-links-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .social-links-stack .btn {
+    padding: 9px 10px;
+    font-size: 0.78rem;
+    width: 100%;
+  }
+  .form-grid-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .field-group input,
+  .field-group textarea {
+    font-size: 16px;
+  }
+
+  /* Modals & Toast */
+  .modal-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+  .modal-dialog {
+    max-height: 92dvh;
+    border-radius: var(--radius) var(--radius) 14px 14px;
+  }
+  .modal-header {
+    padding: 14px 16px;
+  }
+  .modal-header h2 {
+    font-size: 1.08rem !important;
+  }
+  .modal-body {
+    padding: 16px;
+  }
+  .modal-footer {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .modal-footer .btn {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+  .cs-hero-visual {
+    padding: 12px;
+    margin: 14px 0;
+  }
+  .cs-kpi-grid,
+  .cs-section-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    justify-content: center;
+    text-align: center;
+  }
+  .site-footer {
+    padding: 26px 0;
+  }
+  .footer-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 }
