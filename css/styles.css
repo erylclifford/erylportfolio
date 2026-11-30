@@ -1788,12 +1788,32 @@ h1, h2, h3, h4 {
   align-items: start;
 }
 
+.exp-stack,
+.edu-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
 .exp-card, .edu-panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 32px;
   box-shadow: var(--shadow-xs);
+}
+
+.exp-card.is-current {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.exp-period.is-current {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .exp-top {
@@ -2801,6 +2821,9 @@ h1, h2, h3, h4 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
+  }
+  .social-links-stack > :first-child {
+    grid-column: 1 / -1;
   }
   .social-links-stack .btn {
     padding: 9px 10px;

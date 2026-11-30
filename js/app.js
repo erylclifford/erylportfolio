@@ -487,10 +487,12 @@
 
   function animateCounter(el) {
     el.classList.add('counted');
-    const target = parseInt(el.dataset.target || '0', 10);
+    const raw = el.dataset.target || '0';
+    const target = parseFloat(raw);
+    const decimals = raw.includes('.') ? raw.split('.')[1].length : 0;
     const suffix = el.dataset.suffix || '';
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      el.textContent = `${target}${suffix}`;
+      el.textContent = `${target.toFixed(decimals)}${suffix}`;
       return;
     }
     const duration = 1100;
@@ -498,7 +500,8 @@
     function tick(now) {
       const p = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      const val = target * eased;
+      el.textContent = `${decimals ? val.toFixed(decimals) : Math.round(val)}${suffix}`;
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
